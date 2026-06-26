@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tree Shop</title>
+
+    <link rel="stylesheet"
+          href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🌳 Tree Shop</h1>
+
+    <nav>
+
+        <a href="/">Tree Shop</a>
+
+        <a href="/about">About Me</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <h2>Add New Tree</h2>
+
+    <form
+
+        action="/add"
+
+        method="POST"
+
+        enctype="multipart/form-data"
+
+    >
+
+        <div class="form-group">
+
+            <label>Tree Name</label>
+
+            <input
+
+                type="text"
+
+                name="treename"
+
+                required
+
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Description</label>
+
+            <textarea
+
+                name="description"
+
+                rows="4"
+
+                required
+
+            ></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Upload Image</label>
+
+            <input
+
+                type="file"
+
+                name="image"
+
+                accept="image/*"
+
+            >
+
+        </div>
+
+        <div class="button-group">
+
+            <button type="submit">
+
+                Add
+
+            </button>
+
+            <button type="reset">
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <hr>
+
+    <h2>Tree List</h2>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>No</th>
+
+            <th>Name</th>
+
+            <th>Image</th>
+
+            <th>Description</th>
+
+            <th>Edit</th>
+
+            <th>Delete</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% if(!trees || trees.length===0){ %>
+
+<tr>
+
+<td colspan="6">
+
+No Data
+
+</td>
+
+</tr>
+
+<% } %>
+
+<% trees.forEach((tree,index)=>{ %>
+
+<tr>
+
+<td>
+
+<%= index+1 %>
+
+</td>
+
+<td>
+
+<%= tree.treename %>
+
+</td>
+
+<td>
+
+<% if(tree.image){ %>
+
+<img
+
+src="/uploads/<%= tree.image %>"
+
+width="100"
+
+height="80"
+
+>
+
+<% }else{ %>
+
+No Image
+
+<% } %>
+
+</td>
+
+<td>
+
+<%= tree.description %>
+
+</td>
+
+<td>
+
+<a
+
+class="edit"
+
+href="/edit/<%= tree._id %>"
+
+>
+
+Edit
+
+</a>
+
+</td>
+
+<td>
+
+<a
+
+class="delete"
+
+href="/delete/<%= tree._id %>"
+
+onclick="return confirm('Delete this tree?')"
+
+>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+<footer>
+
+<p>
+
+Copyright © 2026 Tree Shop
+
+|
+
+<a href="/">
+
+Tree Shop
+
+</a>
+
+|
+
+<a href="/about">
+
+About Me
+
+</a>
+
+</p>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Tree</title>
+
+    <link rel="stylesheet"
+          href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🌳 Tree Shop</h1>
+
+    <nav>
+
+        <a href="/">Tree Shop</a>
+
+        <a href="/about">About Me</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+<h2>Edit Tree</h2>
+
+<form
+
+action="/update/<%= tree._id %>"
+
+method="POST"
+
+enctype="multipart/form-data"
+
+>
+
+<div class="form-group">
+
+<label>
+
+Tree Name
+
+</label>
+
+<input
+
+type="text"
+
+name="treename"
+
+value="<%= tree.treename %>"
+
+required
+
+>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Description
+
+</label>
+
+<textarea
+
+name="description"
+
+rows="5"
+
+required
+
+><%= tree.description %></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Current Image
+
+</label>
+
+<br><br>
+
+<% if(tree.image){ %>
+
+<img
+
+src="/uploads/<%= tree.image %>"
+
+width="180"
+
+>
+
+<% }else{ %>
+
+<p>
+
+No Image
+
+</p>
+
+<% } %>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Change Image
+
+</label>
+
+<input
+
+type="file"
+
+name="image"
+
+accept="image/*"
+
+>
+
+</div>
+
+<div class="button-group">
+
+<button
+
+type="submit"
+
+>
+
+Update
+
+</button>
+
+<button
+
+type="button"
+
+onclick="window.location='/'"
+
+>
+
+Cancel
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<footer>
+
+<p>
+
+Tree Shop
+
+|
+
+<a href="/">
+
+Home
+
+</a>
+
+|
+
+<a href="/about">
+
+About Me
+
+</a>
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
